@@ -56,6 +56,11 @@ in
     ./extras/editor/leap.nix
     ./extras/editor/snacks_explorer.nix
     ./extras/editor/snacks_picker.nix
+    ./extras/editor/mini-diff.nix
+    ./extras/editor/mini-files.nix
+    ./extras/editor/overseer.nix
+    ./extras/editor/refactoring.nix
+    ./extras/editor/telescope.nix
 
     ./extras/formatting/prettier.nix
 
