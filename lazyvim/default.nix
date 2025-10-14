@@ -351,6 +351,7 @@ in
                 bash
                 c
                 diff
+                fish
                 html
                 javascript
                 jsdoc
