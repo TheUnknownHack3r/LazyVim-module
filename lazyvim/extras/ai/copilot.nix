@@ -26,12 +26,7 @@ in
             ref = "zbirenbaum/copilot.lua";
             opts.server = {
               type = "binary";
-              custom_server_filepath = getExe (
-                if pkgs.stdenv.hostPlatform.isLinux then
-                  pkgs.copilot-language-server-fhs
-                else
-                  pkgs.copilot-language-server
-              );
+              custom_server_filepath = getExe pkgs.copilot-language-server;
             };
           }
         ];
@@ -39,12 +34,13 @@ in
     };
 
     programs.neovim = {
-      plugins =
-        [ pkgs.vimPlugins.copilot-lua ]
-        ++ optionals cfg.ai_cmp (
-          optional cfg.extras.coding.blink.enable pkgs.vimPlugins.blink-cmp-copilot
-          # TODO: ++ optional cfg.extras.coding.nvim-cmp.enable pkgs.vimPlugins.copilot-cmp
-        );
+      plugins = [
+        pkgs.vimPlugins.copilot-lua
+      ]
+      ++ optionals cfg.ai_cmp (
+        optional cfg.extras.coding.blink.enable pkgs.vimPlugins.blink-cmp-copilot
+        # TODO: ++ optional cfg.extras.coding.nvim-cmp.enable pkgs.vimPlugins.copilot-cmp
+      );
     };
   };
 }
