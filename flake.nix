@@ -26,6 +26,7 @@
     }:
     let
       eachSystem = nixpkgs.lib.genAttrs (import systems);
+      pkgs = import nixpkgs { inherit system; };
     in
     {
       apps = eachSystem (system: import ./apps self system);
