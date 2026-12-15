@@ -66,7 +66,6 @@ in
     ./extras/formatting/prettier.nix
 
     ./extras/lang/astro.nix
-
     ./extras/lang/go.nix
     ./extras/lang/git.nix
     ./extras/lang/json.nix
@@ -90,6 +89,8 @@ in
     ./extras/util/dot.nix
     ./extras/util/mini-hipatterns.nix
     ./extras/util/rest.nix
+
+    ./extras/dap/core.nix
 
     ./plugins
   ];
