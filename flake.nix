@@ -37,7 +37,7 @@
     {
       apps = eachSystem (system: import ./apps self system);
 
-      buildInputs = with pkgs; [
+      nativeBuildInputs = with pkgs; [
         clang
         tree-sitter
       ];
