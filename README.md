@@ -1,3 +1,8 @@
+look, imma just... stop working on this for a bit.
+there's https://github.com/pfassina/lazyvim-nix instead.
+
+---
+
 # LazyVim-module
 
 [Flake](https://wiki.nixos.org/wiki/Flakes) with a
