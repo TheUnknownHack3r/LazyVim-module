@@ -149,27 +149,6 @@ in
         }
       '';
       type = attrsOf pathInStore;
-    initLua = lib.mkOption {
-      type = lib.types.str;
-      default = "";
-    };
-    lazy-plugin-specs = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
-      default = [
-        "plugins"
-      ];
-      description = ''
-        List of lua modules for lazy setup, default `[ "plugins" ]`:
-
-        require("lazy").setup({
-          spec = {
-            ...
-            { import = "plugins" },
-            ...
-          },
-          ...
-        })
-      '';
     };
   };
 
@@ -188,7 +167,7 @@ in
 
           ''
         }require("lazy").setup({
-          dev = { path = vim.fn.stdpath("data") .. "/site/pack/hm/start", patterns = { "" } },
+        	dev = { path = vim.api.nvim_list_runtime_paths()[1] .. "/pack/myNeovimPackages/start", patterns = { "" }, fallback = true, },
         	spec = {
         		-- add LazyVim and import its plugins
         		{ "LazyVim/LazyVim", import = "lazyvim.plugins" },${
@@ -239,17 +218,7 @@ in
             )
           }
         		-- import/override with your plugins
-        		${lib.concatStringsSep "\n\t\t" (map (name: "{ import = \"${name}\" },") cfg.lazy-plugin-specs)}
-            ${
-              if cfg.extras.coding.luasnip.enable then
-                "\n\t\t{ \"rafamadriz/friendly-snippets\", config = function() require(\"luasnip.loaders.from_vscode\").lazy_load({ paths = { \"${pkgs.vimPlugins.friendly-snippets}\" } }) end, },"
-                + "\n\t\t{ \"L3MON4D3/LuaSnip\", name = \"luasnip\" },"
-              else
-                ""
-            }
-        		{ "catppuccin/nvim", name = "catppuccin-nvim" },
-        		{ "williamboman/mason-lspconfig.nvim", enabled = false },
-        		{ "williamboman/mason.nvim", enabled = false },
+        		{ import = "plugins" },
         		{
         			"nvim-treesitter/nvim-treesitter",
         			opts = {
@@ -349,8 +318,6 @@ in
         		},
         	},
         })
-
-        ${cfg.extraLuaConfig}
       '';
 
       extraPackages = builtins.attrValues { inherit (cfg.pkgs) lua-language-server shfmt stylua; };
