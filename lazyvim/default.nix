@@ -37,7 +37,6 @@ let
 in
 {
   imports = map (module: import module self) [
-<<<<<<< HEAD
     ./config
 
     ./extras/ai/copilot-chat.nix
@@ -51,42 +50,30 @@ in
 
     ./extras/dap/core.nix
 
-=======
     ./extras/coding/luasnip.nix
     ./extras/coding/mini-surround.nix
     ./extras/coding/neogen.nix
     ./extras/coding/yanky.nix
 
     ./extras/editor/aerial.nix
->>>>>>> f3af68042426f183a5e30c41ac03785d96ccfd66
     ./extras/editor/dial.nix
     ./extras/editor/fzf.nix
     ./extras/editor/inc-rename.nix
-<<<<<<< HEAD
     ./extras/editor/leap.nix
     ./extras/editor/snacks_explorer.nix
     ./extras/editor/snacks_picker.nix
-    #./extras/editor/mini-diff.nix
-    ./extras/editor/mini-files.nix
-    #./extras/editor/overseer.nix
-    #./extras/editor/refactoring.nix
-    #./extras/editor/telescope.nix
-=======
     ./extras/editor/mini-diff.nix
     ./extras/editor/mini-files.nix
     ./extras/editor/overseer.nix
     ./extras/editor/refactoring.nix
     ./extras/editor/telescope.nix
->>>>>>> f3af68042426f183a5e30c41ac03785d96ccfd66
 
     ./extras/formatting/prettier.nix
 
     ./extras/lang/astro.nix
-<<<<<<< HEAD
+
     ./extras/lang/go.nix
-=======
     ./extras/lang/git.nix
->>>>>>> f3af68042426f183a5e30c41ac03785d96ccfd66
     ./extras/lang/json.nix
     ./extras/lang/markdown.nix
     ./extras/lang/nix.nix
@@ -107,17 +94,13 @@ in
 
     ./extras/util/dot.nix
     ./extras/util/mini-hipatterns.nix
-<<<<<<< HEAD
+    ./extras/util/rest.nix
 
     ./plugins
-=======
-    ./extras/util/rest.nix
->>>>>>> f3af68042426f183a5e30c41ac03785d96ccfd66
   ];
 
   options.programs.lazyvim = {
     enable = mkEnableOption "lazyvim";
-<<<<<<< HEAD
 
     pluginsToDisable = mkOption {
       default = [ ];
@@ -166,8 +149,7 @@ in
         }
       '';
       type = attrsOf pathInStore;
-=======
-    extraLuaConfig = lib.mkOption {
+    initLua = lib.mkOption {
       type = lib.types.str;
       default = "";
     };
@@ -188,7 +170,6 @@ in
           ...
         })
       '';
->>>>>>> f3af68042426f183a5e30c41ac03785d96ccfd66
     };
   };
 
@@ -210,7 +191,6 @@ in
           dev = { path = vim.fn.stdpath("data") .. "/site/pack/hm/start", patterns = { "" } },
         	spec = {
         		-- add LazyVim and import its plugins
-<<<<<<< HEAD
         		{ "LazyVim/LazyVim", import = "lazyvim.plugins" },${
             lib.optionalString (cfg.lazySpecs != { }) ''
 
@@ -256,31 +236,6 @@ in
               ++ map (
                 { path, ... }: "{ import = \"${specsPluginName}.plugins.${builtins.concatStringsSep "." path}\" },"
               ) pathsWithSpecs
-=======
-        		{ "LazyVim/LazyVim", import = "lazyvim.plugins" },
-        		{ "nvim-telescope/telescope-fzf-native.nvim", enabled = true },
-        		${
-            builtins.concatStringsSep "\n\t\t" (
-              map (extra: "{ import = \"lazyvim.plugins.${extra}\" },") (
-                let
-                  enabledOptions =
-                    path: options:
-                    builtins.concatMap (
-                      name:
-                      let
-                        v = options.${name};
-                      in
-                      if builtins.isAttrs v then
-                        enabledOptions (path + "." + name) v
-                      else if name == "enable" && v then
-                        [ path ]
-                      else
-                        [ ]
-                    ) (builtins.attrNames options);
-                in
-                enabledOptions "extras" cfg.extras
-              )
->>>>>>> f3af68042426f183a5e30c41ac03785d96ccfd66
             )
           }
         		-- import/override with your plugins
