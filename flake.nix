@@ -30,6 +30,13 @@
     {
       apps = eachSystem (system: import ./apps self system);
 
+      buildInputs = [
+        clang
+        curl
+        gnutar
+        tree-sitter
+      ];
+
       homeManagerModules = {
         default = self.homeManagerModules.lazyvim;
         lazyvim = import ./lazyvim self;
