@@ -30,7 +30,7 @@
     {
       apps = eachSystem (system: import ./apps self system);
 
-      buildInputs = [
+      buildInputs = with pkgs; [
         clang
         curl
         gnutar
