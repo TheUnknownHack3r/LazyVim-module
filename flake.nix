@@ -54,6 +54,11 @@
         {
           inherit wrapNeovim;
 
+          gcc
+          curl
+          gnutar
+          tree-sitter
+
           astro-ts-plugin = callPackage ./pkgs/astro-ts-plugin { };
           markdown-toc = callPackage ./pkgs/markdown-toc { };
           neovim = wrapNeovim neovim-unwrapped {
