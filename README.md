@@ -82,26 +82,53 @@ Enable extras
   programs.lazyvim = {
     extras = {
       coding = {
+        luasnip.enable = true;
+        mini-surround.enable = true;
+        neogen.enable = true;
         yanky.enable = true;
       };
 
       editor = {
+        aerial.enable = true;
         dial.enable = true;
-
         inc-rename.enable = true;
+        mini-diff.enable = true;
+        mini-files.enable = true;
+        overseer.enable = true;
+        refactoring.enable = true;
+        telescope.enable = true;
+      };
+
+      formatting = {
+        prettier.enable = true;
       };
 
       lang = {
+        astro.enable = true;
+        git.enable = true;
+        json.enable = true;
+        markdown.enable = true;
         nix.enable = true;
+        prisma.enable = true;
+        svelte.enable = true;
+        tailwind.enable = true;
+        typescript.enable = true;
+      };
+
+      linting = {
+        eslint.enable = true;
       };
 
       test = {
         core.enable = true;
       };
 
+      ui = {
+        mini-animate.enable = true;
+      };
+
       util = {
         dot.enable = true;
-
         mini-hipatterns.enable = true;
       };
     };
@@ -132,6 +159,36 @@ return {
 			vim.g.undotree_WindowLayout = 4
 		end,
 	},
+}
+```
+
+Use lua modules in `plugins` to support subfolders and finer file structure control
+
+```nix
+{ pkgs, ... }:
+{
+  programs.lazyvim = {
+    lazy-plugin-specs = [ "plugins.core" ]
+    plugins = [ pkgs.vimPlugins.undotree ];
+    extraLuaConfig =
+    # lua
+    ''
+    '';
+  };
+
+  xdg.configFile."nvim/lua/plugins/core/editor.lua".source = ./core/editor.lua;
+}
+```
+
+Enable optional programs
+
+```nix
+{
+  programs = {
+    lazygit.enable = true;
+
+    ripgrep.enable = true;
+  };
 }
 ```
 
