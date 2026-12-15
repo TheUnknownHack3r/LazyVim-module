@@ -158,7 +158,7 @@ in
 
           ''
         }require("lazy").setup({
-        	dev = { path = vim.api.nvim_list_runtime_paths()[1] .. "/pack/myNeovimPackages/start", patterns = { "" }, fallback = true, },
+          dev = { path = vim.fn.stdpath("data") .. "/site/pack/hm/start", patterns = { "" } },
         	spec = {
         		-- add LazyVim and import its plugins
         		{ "LazyVim/LazyVim", import = "lazyvim.plugins" },${
