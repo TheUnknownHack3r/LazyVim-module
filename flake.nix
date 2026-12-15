@@ -34,8 +34,6 @@
 
       buildInputs = with pkgs; [
         clang
-        curl
-        gnutar
         tree-sitter
       ];
 
