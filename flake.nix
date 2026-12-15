@@ -37,11 +37,6 @@
     {
       apps = eachSystem (system: import ./apps self system);
 
-      buildInputs = with pkgs; [
-        clang
-        tree-sitter
-      ];
-
       homeManagerModules = {
         default = self.homeManagerModules.lazyvim;
         lazyvim = import ./lazyvim self;
@@ -69,7 +64,7 @@
           astro-ts-plugin = callPackage ./pkgs/astro-ts-plugin { };
           markdown-toc = callPackage ./pkgs/markdown-toc { };
           neovim = wrapNeovim neovim-unwrapped {
-            autowrapRuntimeDeps = false;
+            autowrapRuntimeDeps = true;
             withPython3 = false;
             waylandSupport = false;
             withRuby = false;
