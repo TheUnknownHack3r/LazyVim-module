@@ -13,12 +13,14 @@ let
 in
 {
   options.programs.lazyvim.extras.coding.blink = {
-    enable = mkEnableOption "the coding.blink extra";
+    enable = mkEnableOption "the coding.blink extra" // {
+      default = cfg.enable && !cfg.extras.coding.nvim-cmp.enable;
+    };
   };
 
   config = mkIf cfg.extras.coding.blink.enable {
     programs.neovim = {
-      plugins = builtins.attrValues { inherit (pkgs.vimPlugins) blink-cmp friendly-snippets; };
+      plugins = builtins.attrValues {inherit (cfg.pkgs.vimPlugins) blink-cmp friendly-snippets;};
     };
   };
 }

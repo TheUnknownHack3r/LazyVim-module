@@ -18,7 +18,7 @@ let
     str
     submodule
     ;
-  inherit (pkgs) linkFarm symlinkJoin;
+  inherit (cfg.pkgs) linkFarm symlinkJoin;
   inherit (self.lib.generators) toLazySpecs;
   inherit (self.lib.types) nested;
 
@@ -45,6 +45,7 @@ in
     ./extras/coding/blink.nix
     ./extras/coding/mini-snippets.nix
     ./extras/coding/mini-surround.nix
+    ./extras/coding/nvim-cmp.nix
     ./extras/coding/yanky.nix
 
     ./extras/dap/core.nix
@@ -63,8 +64,10 @@ in
     ./extras/lang/json.nix
     ./extras/lang/markdown.nix
     ./extras/lang/nix.nix
+    ./extras/lang/ocaml.nix
     ./extras/lang/prisma.nix
     ./extras/lang/python.nix
+    ./extras/lang/rust.nix
     ./extras/lang/svelte.nix
     ./extras/lang/tailwind.nix
     ./extras/lang/typescript.nix
@@ -104,6 +107,10 @@ in
           nixName = mkOption { type = str; };
         };
       });
+    };
+
+    pkgs = mkOption {
+      default = pkgs;
     };
 
     lazySpecs = mkOption {
@@ -146,20 +153,20 @@ in
 
           ''
         }require("lazy").setup({
-        	dev = { path = vim.api.nvim_list_runtime_paths()[1] .. "/pack/myNeovimPackages/start", patterns = { "" } },
+        	dev = { path = vim.api.nvim_list_runtime_paths()[1] .. "/pack/myNeovimPackages/start", patterns = { "" }, fallback = true, },
         	spec = {
         		-- add LazyVim and import its plugins
         		{ "LazyVim/LazyVim", import = "lazyvim.plugins" },${
             lib.optionalString (cfg.lazySpecs != { }) ''
 
               		{ dir = "${
-                  pkgs.vimUtils.buildVimPlugin {
+                  cfg.pkgs.vimUtils.buildVimPlugin {
                     name = specsPluginName;
-                    src = pkgs.buildEnv {
+                    src = cfg.pkgs.buildEnv {
                       name = specsPluginName;
                       paths = map (
                         { path, specs }:
-                        pkgs.writeTextDir "${builtins.concatStringsSep "/" path}.lua" (toLazySpecs { } specs)
+                        cfg.pkgs.writeTextDir "${builtins.concatStringsSep "/" path}.lua" (toLazySpecs { } specs)
                       ) pathsWithSpecs;
                       extraPrefix = "/lua/${specsPluginName}/plugins";
                     };
@@ -205,7 +212,7 @@ in
               symlinkJoin {
                 pname = "tree-sitter-grammars";
 
-                inherit (pkgs.vimPlugins.nvim-treesitter) version;
+                inherit (cfg.pkgs.vimPlugins.nvim-treesitter) version;
 
                 paths = map ({ key, requires }: key) (
                   let
@@ -299,11 +306,11 @@ in
         })
       '';
 
-      extraPackages = builtins.attrValues { inherit (pkgs) lua-language-server shfmt stylua; };
+      extraPackages = builtins.attrValues { inherit (cfg.pkgs) lua-language-server shfmt stylua; };
 
       plugins = builtins.attrValues (
         removeAttrs {
-          inherit (pkgs.vimPlugins)
+          inherit (cfg.pkgs.vimPlugins)
             bufferline-nvim
             conform-nvim
             flash-nvim
@@ -343,10 +350,10 @@ in
           # programs.neovim -> pkgs.wrapNeovimUnstable ->
           # neovimUtils.packDir -> vimUtils.packDir -> vimFarm ->
           # linkFarm name [ { name = "${prefix}/${lib.getName drv}"; path = drv; } ]
-          catppuccin-nvim = pkgs.vimPlugins.catppuccin-nvim.overrideAttrs (oldAttrs: {
+          catppuccin-nvim = cfg.pkgs.vimPlugins.catppuccin-nvim.overrideAttrs (oldAttrs: {
             pname = "catppuccin";
           });
-          nvim-treesitter = pkgs.vimPlugins.nvim-treesitter.withPlugins (
+          nvim-treesitter = cfg.pkgs.vimPlugins.nvim-treesitter.withPlugins (
             plugins:
             builtins.attrValues {
               inherit (plugins)
@@ -357,7 +364,7 @@ in
                 javascript
                 jsdoc
                 json
-                jsonc
+                json5
                 lua
                 luadoc
                 luap
